@@ -1,0 +1,31 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"enabled": true,
+	"extends": [
+		":dependencyDashboard",
+		":ignoreModulesAndTests",
+		":semanticPrefixFixDepsChoreOthers",
+		"group:recommended",
+		"replacements:all",
+		"workarounds:all",
+		"helpers:disableTypesNodeMajor"
+	],
+	"automerge": true,
+	"automergeType": "pr",
+	"automergeStrategy": "squash",
+	"platformAutomerge": true,
+	"packageRules": [
+		{
+			"matchUpdateTypes": ["patch"],
+			"groupName": "patch"
+		},
+		{
+			"matchUpdateTypes": ["minor"],
+			"groupName": "minor"
+		},
+		{
+			"matchDepTypes": ["devDependencies"],
+			"groupName": "devDependencies"
+		}
+	]
+}
